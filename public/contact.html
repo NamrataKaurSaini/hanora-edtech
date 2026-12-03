@@ -3,6 +3,13 @@
 
 <head>
 
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M456JTB3"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+    </script>
+
     <!-- Google Tag Manager -->
     <script>(function (w, d, s, l, i) {
             w[l] = w[l] || []; w[l].push({
@@ -263,7 +270,7 @@
                                 MBA
                             </option>
 
-                            <option value="Executive MBA">
+                            <!-- <option value="Executive MBA">
                                 Executive MBA
                             </option>
 
@@ -281,13 +288,13 @@
 
                             <option value="MBA HR Management">
                                 MBA HR Management
-                            </option>
+                            </option> -->
 
                         </optgroup>
 
                         <!-- MBA Specializations -->
 
-                        <optgroup label="MBA Specializations">
+                        <!-- <optgroup label="MBA Specializations">
 
                             <option value="MBA Business Management">
                                 MBA Business Management
@@ -305,11 +312,11 @@
                                 MBA IT Management
                             </option>
 
-                        </optgroup>
+                        </optgroup> -->
 
                         <!-- Diploma Programs -->
 
-                        <optgroup label="Diploma Programs">
+                        <!-- <optgroup label="Diploma Programs">
 
                             <option value="Diploma in Business Management">
                                 Diploma in Business Management
@@ -331,7 +338,7 @@
                                 Diploma in Operations Management
                             </option>
 
-                        </optgroup>
+                        </optgroup> -->
 
                     </select>
 
@@ -340,6 +347,12 @@
                 <!-- MESSAGE -->
 
                 <textarea id="contactMessage" rows="7" placeholder="Write Your Message"></textarea>
+
+                <!-- GOOGLE reCAPTCHA -->
+
+                <div class="contact-captcha">
+                    <div id="contactCaptcha"></div>
+                </div>
 
                 <!-- BUTTON -->
 
@@ -532,6 +545,8 @@
         <i class="ri-whatsapp-line"></i>
         <span>Talk to Admission Expert</span>
     </a>
+
+    <script src="https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoad&render=explicit" async defer></script>
 
 </body>
 

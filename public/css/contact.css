@@ -583,3 +583,11 @@ a{
 
     font-weight:500;
 }
+
+.contact-captcha {
+    margin: 15px 0 20px;
+}
+
+.popup-captcha {
+    margin: 15px 0;
+}

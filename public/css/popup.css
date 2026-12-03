@@ -515,3 +515,15 @@
 
     background: #ffffff;
 }
+
+
+.popup-captcha {
+    margin: 15px 0 20px;
+    display: flex;
+    justify-content: flex-start;
+    width: 100%;
+}
+
+.popup-captcha iframe {
+    max-width: 100%;
+}
