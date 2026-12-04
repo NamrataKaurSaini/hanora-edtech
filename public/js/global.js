@@ -181,24 +181,28 @@ function autoOpenHomePopup() {
 
     if (!isHomePage) return;
 
-    const checkPopup = setInterval(() => {
+    document.addEventListener("componentLoaded", function (e) {
 
-        const popupOverlay =
-            document.getElementById("popupOverlay");
+        if (
+            e.detail.filePath.includes("components/popup.html")
+        ) {
 
-        if (popupOverlay) {
+            const popupOverlay =
+                document.getElementById("popupOverlay");
 
-            clearInterval(checkPopup);
+            if (popupOverlay) {
 
-            setTimeout(() => {
+                setTimeout(() => {
 
-                popupOverlay.classList.add("active");
+                    popupOverlay.classList.add("active");
 
-            }, 100);
+                }, 100);
+
+            }
 
         }
 
-    }, 100);
+    });
 
 }
 

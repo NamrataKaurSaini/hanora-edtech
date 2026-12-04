@@ -527,3 +527,28 @@
 .popup-captcha iframe {
     max-width: 100%;
 }
+
+.captcha-error {
+    display: none;
+    color: #dc2626;
+    font-size: 13px;
+    margin-top: 8px;
+    line-height: 1.4;
+}
+
+.captcha-error.show {
+    display: block;
+}
+
+/* Ensure status modal buttons are clickable */
+
+.form-status-container {
+    pointer-events: auto;
+}
+
+.status-close,
+#continueBtn {
+    pointer-events: auto !important;
+    cursor: pointer;
+    z-index: 10;
+}

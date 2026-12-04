@@ -12,10 +12,26 @@ const statusMessage = document.getElementById("statusMessage");
 const statusCloseBtn = document.getElementById("statusCloseBtn");
 const continueBtn = document.getElementById("continueBtn");
 
+
+/* ==========================================================
+   STATUS MODAL
+========================================================== */
+
 function openStatusModal(title, message) {
 
-    if (!statusModal) {
-        console.error("formStatusModal not found.");
+    const statusModal = document.getElementById("formStatusModal");
+    const statusTitle = document.getElementById("statusTitle");
+    const statusMessage = document.getElementById("statusMessage");
+
+    if (!statusModal || !statusTitle || !statusMessage) {
+        console.error(
+            "Status modal elements missing on this page.",
+            {
+                statusModal,
+                statusTitle,
+                statusMessage
+            }
+        );
         return;
     }
 
@@ -23,42 +39,210 @@ function openStatusModal(title, message) {
     statusMessage.innerHTML = message;
 
     statusModal.classList.add("active");
-
 }
+
+// function closeStatusModal() {
+
+//     const statusModal = document.getElementById("formStatusModal");
+
+//     if (!statusModal) return;
+
+//     statusModal.classList.remove("active");
+// }
+
+
+/* ==========================================================
+   STATUS MODAL BUTTON EVENTS
+========================================================== */
+
+// function closeStatusModal() {
+
+//     const statusModal = document.getElementById("formStatusModal");
+
+//     if (!statusModal) {
+//         console.error("Status modal not found.");
+//         return;
+//     }
+
+//     statusModal.classList.remove("active");
+
+//     console.log("Status modal closed");
+
+// }
+
+/* ==========================================================
+   STATUS MODAL BUTTON EVENTS
+========================================================== */
 
 function closeStatusModal() {
 
-    if (!statusModal) return;
+    const modal = document.getElementById("formStatusModal");
 
-    statusModal.classList.remove("active");
+    if (!modal) {
+        console.error("Status modal not found");
+        return;
+    }
 
-}
-
-if (statusCloseBtn) {
-
-    statusCloseBtn.addEventListener("click", closeStatusModal);
-
-}
-
-if (continueBtn) {
-
-    continueBtn.addEventListener("click", closeStatusModal);
+    modal.classList.remove("active");
 
 }
 
-if (statusModal) {
 
-    statusModal.addEventListener("click", function (e) {
+document.addEventListener("click", function (e) {
 
-        if (e.target === statusModal) {
 
-            closeStatusModal();
+    // Close button
+    const closeBtn = e.target.closest("#statusCloseBtn");
 
-        }
+    if (closeBtn) {
 
-    });
+        e.preventDefault();
+        e.stopPropagation();
 
-}
+
+        closeStatusModal();
+
+        return;
+    }
+
+    // Explore / Continue Browsing button
+    const exploreBtn = e.target.closest("#continueBtn");
+
+    if (exploreBtn) {
+
+        e.preventDefault();
+        e.stopPropagation();
+
+
+        closeStatusModal();
+
+        return;
+    }
+
+    // Click outside modal content
+    const modal = document.getElementById("formStatusModal");
+
+    if (modal && e.target === modal) {
+        closeStatusModal();
+    }
+
+});
+
+
+document.addEventListener("keydown", function (e) {
+
+    if (e.key === "Escape") {
+        closeStatusModal();
+    }
+
+});
+
+// Handle both buttons using event delegation
+document.addEventListener("click", function (e) {
+
+    // Close button
+    if (e.target.closest("#statusCloseBtn")) {
+
+        e.preventDefault();
+        closeStatusModal();
+
+        return;
+    }
+
+    // Explore / Continue Browsing button
+    if (e.target.closest("#continueBtn")) {
+
+        e.preventDefault();
+        closeStatusModal();
+
+        return;
+    }
+
+    // Close when clicking outside the modal content
+    const statusModal = document.getElementById("formStatusModal");
+
+    if (statusModal && e.target === statusModal) {
+
+        closeStatusModal();
+
+    }
+
+});
+
+
+// Close with Escape key
+document.addEventListener("keydown", function (e) {
+
+    if (e.key === "Escape") {
+
+        closeStatusModal();
+
+    }
+
+});
+
+
+/* Event delegation: works with dynamically loaded HTML */
+
+document.addEventListener("click", function (e) {
+
+    if (
+        e.target.closest("#statusCloseBtn") ||
+        e.target.closest("#continueBtn")
+    ) {
+        closeStatusModal();
+    }
+
+    const statusModal = document.getElementById("formStatusModal");
+
+    if (statusModal && e.target === statusModal) {
+        closeStatusModal();
+    }
+
+});
+
+document.addEventListener("keydown", function (e) {
+
+    if (e.key === "Escape") {
+        closeStatusModal();
+    }
+
+});
+
+
+// function closeStatusModal() {
+
+//     if (!statusModal) return;
+
+//     statusModal.classList.remove("active");
+
+// }
+
+// if (statusCloseBtn) {
+
+//     statusCloseBtn.addEventListener("click", closeStatusModal);
+
+// }
+
+// if (continueBtn) {
+
+//     continueBtn.addEventListener("click", closeStatusModal);
+
+// }
+
+// if (statusModal) {
+
+//     statusModal.addEventListener("click", function (e) {
+
+//         if (e.target === statusModal) {
+
+//             closeStatusModal();
+
+//         }
+
+//     });
+
+// }
 
 document.addEventListener("keydown", function (e) {
 
@@ -337,31 +521,87 @@ function sendEnquiry(form, templateParams, captchaWidgetId, popupOverlay = null)
     const submitBtn = form.querySelector("button[type='submit']");
     const originalBtnText = submitBtn ? submitBtn.innerHTML : "";
 
-    // 1. Check whether Google CAPTCHA is available
+    // // 1. Check whether Google CAPTCHA is available
+    // if (
+    //     typeof grecaptcha === "undefined" ||
+    //     captchaWidgetId === null ||
+    //     captchaWidgetId === undefined
+    // ) {
+    //     openStatusModal(
+    //         "Verification Unavailable",
+    //         "Google reCAPTCHA is not ready. Please refresh the page and try again."
+    //     );
+    //     return;
+    // }
+
+    // // 2. Get CAPTCHA response from the correct widget
+    // const captchaResponse = grecaptcha.getResponse(captchaWidgetId);
+
+    // console.log("CAPTCHA response available:", Boolean(captchaResponse));
+
+    // // 3. Stop submission if CAPTCHA is not completed
+    // if (!captchaResponse || captchaResponse.trim() === "") {
+
+    //     openStatusModal(
+    //         "Verification Required",
+    //         "Please complete the Google reCAPTCHA verification before submitting."
+    //     );
+
+    //     return;
+    // }
+
+
+    // =========================================
+    // CAPTCHA VALIDATION
+    // =========================================
+
+    // Identify the correct error message element
+    const captchaErrorId =
+        form.id === "popupForm"
+            ? "popupCaptchaError"
+            : "contactCaptchaError";
+
+    const captchaError = document.getElementById(captchaErrorId);
+
+    // Hide any previously displayed error
+    if (captchaError) {
+        captchaError.classList.remove("show");
+    }
+
+    // Check whether Google reCAPTCHA is available
     if (
         typeof grecaptcha === "undefined" ||
         captchaWidgetId === null ||
         captchaWidgetId === undefined
     ) {
-        openStatusModal(
-            "Verification Unavailable",
-            "Google reCAPTCHA is not ready. Please refresh the page and try again."
-        );
+
+        if (captchaError) {
+            captchaError.textContent =
+                "Verification is unavailable. Please refresh the page and try again.";
+
+            captchaError.classList.add("show");
+        }
+
         return;
     }
 
-    // 2. Get CAPTCHA response from the correct widget
+    // Get response from the correct CAPTCHA widget
     const captchaResponse = grecaptcha.getResponse(captchaWidgetId);
 
-    console.log("CAPTCHA response available:", Boolean(captchaResponse));
+    // console.log(
+    //     "CAPTCHA response available:",
+    //     Boolean(captchaResponse)
+    // );
 
-    // 3. Stop submission if CAPTCHA is not completed
+    // Stop form submission if CAPTCHA is not completed
     if (!captchaResponse || captchaResponse.trim() === "") {
 
-        openStatusModal(
-            "Verification Required",
-            "Please complete the Google reCAPTCHA verification before submitting."
-        );
+        if (captchaError) {
+            captchaError.textContent =
+                "Please complete the CAPTCHA verification before submitting.";
+
+            captchaError.classList.add("show");
+        }
 
         return;
     }
@@ -392,9 +632,9 @@ function sendEnquiry(form, templateParams, captchaWidgetId, popupOverlay = null)
 
         .then(function (response) {
 
-            console.log("EMAIL SUCCESS:", response);
-            console.log("EMAIL STATUS:", response.status);
-            console.log("EMAIL RESPONSE:", response.text);
+            // console.log("EMAIL SUCCESS:", response);
+            // console.log("EMAIL STATUS:", response.status);
+            // console.log("EMAIL RESPONSE:", response.text);
 
             // Reset submitted form only
             form.reset();
@@ -659,39 +899,118 @@ document.addEventListener("submit", function (e) {
    GOOGLE RECAPTCHA INITIALIZATION
 ========================================================== */
 
+// let popupCaptchaId = null;
+// let contactCaptchaId = null;
+
+// // Use your existing Google reCAPTCHA SITE KEY
+// const siteKey = "6LdQND4uAAAAAN_Qot1kYZRsi3fmsUF_WEoYPotK";
+
+// window.onRecaptchaLoad = function () {
+
+//     console.log("Google reCAPTCHA loaded");
+
+//     // POPUP CAPTCHA
+//     const popupCaptcha = document.getElementById("popupCaptcha");
+
+//     if (popupCaptcha && popupCaptchaId === null) {
+
+//         popupCaptchaId = grecaptcha.render("popupCaptcha", {
+//             sitekey: siteKey
+//         });
+
+//         console.log("Popup CAPTCHA rendered");
+//     }
+
+
+//     // CONTACT CAPTCHA
+//     const contactCaptcha = document.getElementById("contactCaptcha");
+
+//     if (contactCaptcha && contactCaptchaId === null) {
+
+//         contactCaptchaId = grecaptcha.render("contactCaptcha", {
+//             sitekey: siteKey
+//         });
+
+//         console.log("Contact CAPTCHA rendered");
+//     }
+
+// };
+
+
 let popupCaptchaId = null;
 let contactCaptchaId = null;
 
-// Use your existing Google reCAPTCHA SITE KEY
 const siteKey = "6LdQND4uAAAAAN_Qot1kYZRsi3fmsUF_WEoYPotK";
 
-window.onRecaptchaLoad = function () {
 
-    console.log("Google reCAPTCHA loaded");
+function renderCaptchas() {
 
+    // Make sure Google's CAPTCHA API is fully ready
+    if (
+        typeof grecaptcha === "undefined" ||
+        typeof grecaptcha.render !== "function"
+    ) {
+        console.log("reCAPTCHA API is not ready yet.");
+        return;
+    }
+
+    // =====================================
     // POPUP CAPTCHA
+    // =====================================
+
     const popupCaptcha = document.getElementById("popupCaptcha");
 
     if (popupCaptcha && popupCaptchaId === null) {
 
         popupCaptchaId = grecaptcha.render("popupCaptcha", {
-            sitekey: siteKey
+            sitekey: siteKey,
+
+            callback: function () {
+                document.getElementById("popupCaptchaError")
+                    ?.classList.remove("show");
+            }
         });
 
         console.log("Popup CAPTCHA rendered");
     }
 
-
+    // =====================================
     // CONTACT CAPTCHA
+    // =====================================
+
     const contactCaptcha = document.getElementById("contactCaptcha");
 
     if (contactCaptcha && contactCaptchaId === null) {
 
         contactCaptchaId = grecaptcha.render("contactCaptcha", {
-            sitekey: siteKey
+            sitekey: siteKey,
+
+            callback: function () {
+                document.getElementById("contactCaptchaError")
+                    ?.classList.remove("show");
+            }
         });
 
         console.log("Contact CAPTCHA rendered");
     }
 
+}
+
+
+window.onRecaptchaLoad = function () {
+
+    // console.log("Google reCAPTCHA loaded");
+
+    renderCaptchas();
+
 };
+
+document.addEventListener("componentLoaded", function (e) {
+
+    if (e.detail.filePath.includes("components/popup.html")) {
+
+        renderCaptchas();
+
+    }
+
+});

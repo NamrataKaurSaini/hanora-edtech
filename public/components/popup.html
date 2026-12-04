@@ -135,6 +135,10 @@
                             NMIMS Online
                         </option>
 
+                        <option value="Chandigarh University">
+                            Chandigarh University
+                        </option>
+
                     </select>
 
                 </div>
@@ -236,11 +240,12 @@
                 </div>
 
 
-                <!-- Google reCAPTCHA v2 -->
+                <div class="popup-captcha" id="popupCaptcha"></div>
 
-                <div class="popup-captcha">
-                    <div id="popupCaptcha"></div>
-                </div>
+                <p class="captcha-error" id="popupCaptchaError">
+                    Please verify that you are not a robot.
+                </p>
+
 
                 <!-- Submit Button -->
 
@@ -267,7 +272,7 @@
 
         <!-- Close -->
 
-        <button id="statusCloseBtn" class="status-close">
+        <button type="button" id="statusCloseBtn" class="status-close">
             <i class="ri-close-line"></i>
         </button>
 
@@ -346,7 +351,7 @@
                 <span>Enquiry Submitted Successfully</span>
             </div>
 
-            <button class="popup-btn" id="continueBtn">
+            <button type="button" class="popup-btn" id="continueBtn">
                 Continue Exploring
             </button>
 
